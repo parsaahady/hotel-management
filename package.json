@@ -1,0 +1,28 @@
+{
+  "name": "aurelia-hotel-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aurelia Hotel OS — Intelligent Hotel Experience & Operations Platform (300-Room Unified Hospitality OS)",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace @hotel-os/shared run build",
+    "build:api": "npm --workspace @hotel-os/api run build",
+    "build:web": "npm --workspace @hotel-os/web run build",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "db:generate": "npm --workspace @hotel-os/api run db:generate",
+    "db:push": "npm --workspace @hotel-os/api run db:push",
+    "seed": "npm --workspace @hotel-os/api run seed",
+    "reset": "npm --workspace @hotel-os/api run seed",
+    "dev:api": "npm --workspace @hotel-os/api run start:dev",
+    "dev:web": "npm --workspace @hotel-os/web run dev",
+    "test": "npm --workspace @hotel-os/api run test",
+    "test:e2e": "npm --workspace @hotel-os/api run test:e2e"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
