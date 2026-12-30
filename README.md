@@ -43,12 +43,13 @@ A unified, full-stack hospitality operating platform built for a **300-room luxu
 
 ```powershell
 # 1. Install dependencies
-Set-Location "C:\Users\parsa\.gemini\antigravity\scratch\hotel-os"
+Set-Location "C:\Users\parsa\Documents\hotel-management"
 npm install
+Copy-Item apps\api\.env.example apps\api\.env
 
 # 2. Build shared contracts, generate Prisma client, push schema & seed 300 rooms
 npm run build:shared
-Set-Location "C:\Users\parsa\.gemini\antigravity\scratch\hotel-os\apps\api"
+Set-Location "C:\Users\parsa\Documents\hotel-management\apps\api"
 npx prisma generate
 npx prisma db push --accept-data-loss
 npm run seed
@@ -58,13 +59,13 @@ npm run build
 node dist/src/main.js
 
 # 4. Start Frontend Web App (port 4200) — Terminal 2
-Set-Location "C:\Users\parsa\.gemini\antigravity\scratch\hotel-os\apps\web"
+Set-Location "C:\Users\parsa\Documents\hotel-management\apps\web"
 npx vite --port 4200 --host 0.0.0.0
 ```
 
 ### Optional: Production PostgreSQL 16 + Redis 7 Stack
 ```powershell
-Set-Location "C:\Users\parsa\.gemini\antigravity\scratch\hotel-os"
+Set-Location "C:\Users\parsa\Documents\hotel-management"
 docker compose up -d
 # Point apps/api/.env DATABASE_URL to PostgreSQL and generate/push with --schema=prisma/schema.postgresql.prisma
 ```
@@ -74,7 +75,7 @@ docker compose up -d
 ## Automated Testing
 
 ```powershell
-Set-Location "C:\Users\parsa\.gemini\antigravity\scratch\hotel-os\apps\api"
+Set-Location "C:\Users\parsa\Documents\hotel-management\apps\api"
 npm run test:e2e
 ```
 
